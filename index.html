@@ -1,1 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Yavranaa's To-Do List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      font-family: Arial, sans-serif;
+      color: white;
+      padding: 20px;
+    }
+    .app {
+      background: #1e293b;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      width: 100%;
+      max-width: 360px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #38bdf8;
+      text-align: center;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #0f172a;
+      color: white;
+      font-size: 15px;
+    }
+    button.add {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      background: #334155;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    li.done {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+    .del {
+      background: #ef4444;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>✅ My To-Do List</h2>
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add a new task..." onkeypress="if(event.key==='Enter') addTask()">
+      <button class="add" onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const list = document.getElementById('taskList');
+    const input = document.getElementById('taskInput');
+    let tasks = JSON.parse(localStorage.getItem('yavranaa_tasks')) || [];
+
+    function render() {
+      list.innerHTML = '';
+      tasks.forEach((t, i) => {
+        const li = document.createElement('li');
+        if (t.done) li.className = 'done';
+        li.innerHTML = `<span onclick="toggle(${i})">${t.text}</span><button class="del" onclick="removeTask(${i})">✕</button>`;
+        list.appendChild(li);
+      });
+      localStorage.setItem('yavranaa_tasks', JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      if (!input.value.trim()) return;
+      tasks.push({ text: input.value.trim(), done: false });
+      input.value = '';
+      render();
+    }
+
+    function toggle(i) {
+      tasks[i].done = !tasks[i].done;
+      render();
+    }
+
+    function removeTask(i) {
+      tasks.splice(i, 1);
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
 
